@@ -17,12 +17,13 @@ The `int` or `long` value from java is treated as unsigned. That means, that the
 
 Example:
 
-|  Type  | Value (Java)    |           Java uncompressed | Intepreted as   |  CompressedInt |
-|--------|-----------------|-----------------------------|-----------------|----------------|
-|  `int` |             `0` |                `0x00000000` |             0   |                |
-|  `int` | `2_147_483_647` |                `0x7FFFFFFF` | `2_147_483_647` |                |
-|  `int` |            `-1` |                `0xFFFFFFFF` | `4_294_967_295` |                |
-| `long` | `4_294_967_295` |       `0x00000000_FFFFFFFF` | `4_294_967_295` |                |
+|  Type  | Value (Java)    |     Java uncompressed |               Intepreted as |              CompressedInt |
+|--------|-----------------|-----------------------|-----------------------------|----------------------------|
+|  `int` |             `0` |          `0x00000000` |                         `0` |                     `0x80` |
+|  `int` | `2_147_483_647` |          `0x7FFFFFFF` |             `2_147_483_647` |              `0xFFFF_FEFE` |
+|  `int` |            `-1` |          `0xFFFFFFFF` |             `4_294_967_295` |                            |
+| `long` | `4_294_967_295` | `0x00000000_FFFFFFFF` |             `4_294_967_295` |                            |
+| `long` |            `-1` | `0xFFFFFFFF_FFFFFFFF` | `18_446_744_073_709_551_615`| `0x7F7F_7F7F7F7F_7F7F7F81` |
 
 ## Implementation details
 
