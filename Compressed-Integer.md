@@ -17,11 +17,18 @@ The `int` or `long` value from java is treated as unsigned. That means, that the
 
 Example:
 
-| Type  | Value (Java)    |           Java uncompressed | Intepreted as   |   |
-|-------|-----------------|-----------------------------|-----------------|---|
-| `int` |             `0` |                `0x00000000` |             0   |   |
-| `int` | `2_147_483_647` |                `0x7FFFFFFF` | `2_147_483_647` |   |
-| `int` |            `-1` |                `0xFFFFFFFF` | `4_294_967_295` |   |
+|  Type  | Value (Java)    |           Java uncompressed | Intepreted as   |  CompressedInt |
+|--------|-----------------|-----------------------------|-----------------|----------------|
+|  `int` |             `0` |                `0x00000000` |             0   |                |
+|  `int` | `2_147_483_647` |                `0x7FFFFFFF` | `2_147_483_647` |                |
+|  `int` |            `-1` |                `0xFFFFFFFF` | `4_294_967_295` |                |
+| `long` | `4_294_967_295` |       `0x00000000_FFFFFFFF` | `4_294_967_295` |                |
+
+## Implementation details
+
+ * The java value object "CompressedInt" will only know the compressed byte array after construction.
+ * Each method is lazy. That means, that the corresponding value will be calculated only once.
+ * If all methods on a compressed int were called, it would consume the space of byte[10] (maximum) + BigInteger + long + long + int.
 
 ## Examples
 
